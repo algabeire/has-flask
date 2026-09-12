@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administrator sign in · MediCore</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-page">
+<main class="login-shell">
+    <section class="login-intro">
+        <div>
+            <div class="brand">
+                <div class="brand-mark">✚</div>
+                <div><strong>MediCore</strong><span>Hospital System</span></div>
+            </div>
+            <h1>Care operations, clearly in view.</h1>
+            <p>Secure access to your hospital dashboard, patient records, appointments, and finance workflows.</p>
+        </div>
+        <div class="login-note">Administrator access · MediCore HMS</div>
+    </section>
+    <section class="login-form">
+        <h2>Welcome back</h2>
+        <p>Sign in to continue to the admin portal.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        <form method="post">
+            <input type="hidden" name="next" value="{{ next_url }}">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="btn primary" type="submit">Sign in to dashboard</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

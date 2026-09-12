@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Doctor' if doctor else 'Add Doctor' }} · MediCore{% endblock %}
+{% block breadcrumb %}Doctors / {{ 'Edit' if doctor else 'New' }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">Clinical team</div><h1>{{ 'Edit doctor' if doctor else 'Add doctor' }}</h1><p>Enter professional and contact details.</p></div></div>
+<form class="form-card" method="post">
+<div class="form-grid">
+<label>Full name<input required name="name" value="{{ doctor.name if doctor else '' }}" placeholder="Dr. Jane Smith"></label>
+<label>Specialty<input required name="specialty" value="{{ doctor.specialty if doctor else '' }}" placeholder="Cardiology"></label>
+<label>Department<input required name="department" value="{{ doctor.department if doctor else '' }}" placeholder="Cardiology"></label>
+<label>Room<input name="room" value="{{ doctor.room if doctor else '' }}" placeholder="C-201"></label>
+<label>Phone<input name="phone" value="{{ doctor.phone if doctor else '' }}" placeholder="+44 20…"></label>
+<label>Email<input type="email" name="email" value="{{ doctor.email if doctor else '' }}" placeholder="doctor@hospital.com"></label>
+<label>Experience (years)<input type="number" min="0" name="experience" value="{{ doctor.experience if doctor else 0 }}"></label>
+<label>Status<select name="status">
+{% for s in ['Available','In consultation','On leave'] %}<option {{ 'selected' if doctor and doctor.status==s else '' }}>{{ s }}</option>{% endfor %}
+</select></label>
+</div>
+<div class="form-actions"><a class="btn ghost" href="{{ url_for('doctors') }}">Cancel</a><button class="btn primary" type="submit">Save doctor</button></div>
+</form>
+{% endblock %}

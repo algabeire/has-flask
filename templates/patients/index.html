@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Patients · MediCore{% endblock %}
+{% block breadcrumb %}Patients{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">Patient services</div><h1>Patients</h1><p>Registration, profiles and patient administration.</p></div><a class="btn primary" href="{{ url_for('patient_new') }}">＋ Register patient</a></div>
+<form class="toolbar" method="get"><input class="search" name="q" value="{{ q }}" placeholder="Search patient name, ID or phone…"><button class="btn ghost">Search</button></form>
+<section class="panel"><div class="table-wrap"><table>
+<thead><tr><th>Patient</th><th>ID</th><th>Date of birth</th><th>Gender</th><th>Blood</th><th>Status</th><th></th></tr></thead>
+<tbody>{% for p in patients %}
+<tr><td><div class="table-person"><div class="avatar">{{ p.name[:2].upper() }}</div><div><strong>{{ p.name }}</strong><small>{{ p.email or p.phone or 'No contact' }}</small></div></div></td><td>{{ p.patient_no }}</td><td>{{ p.dob or '—' }}</td><td>{{ p.gender or '—' }}</td><td><span class="blood">{{ p.blood_group or '—' }}</span></td><td><span class="badge {% if p.status=='Active' %}active{% elif p.status=='Admitted' %}warning{% else %}neutral{% endif %}">{{ p.status }}</span></td><td><a class="icon-link" href="{{ url_for('patient_profile', patient_id=p.id) }}">Open →</a></td></tr>
+{% else %}<tr><td colspan="7"><div class="empty">No patients found.</div></td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endblock %}

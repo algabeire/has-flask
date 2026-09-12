@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}New Appointment · MediCore{% endblock %}
+{% block breadcrumb %}Appointments / New{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">Scheduling</div><h1>New appointment</h1><p>Create a consultation booking.</p></div></div>
+<form class="form-card" method="post"><div class="form-grid">
+<label>Patient<select required name="patient_id"><option value="">Select patient</option>{% for p in patients %}<option value="{{ p.id }}">{{ p.patient_no }} · {{ p.name }}</option>{% endfor %}</select></label>
+<label>Doctor<select required name="doctor_id"><option value="">Select doctor</option>{% for d in doctors %}<option value="{{ d.id }}">{{ d.name }} · {{ d.specialty }}</option>{% endfor %}</select></label>
+<label>Date<input required type="date" name="appointment_date" value="{{ today }}"></label>
+<label>Time<input required type="time" name="appointment_time" value="09:00"></label>
+<label class="wide">Reason<input name="reason" placeholder="Consultation reason"></label>
+<label>Status<select name="status"><option>Scheduled</option><option>Confirmed</option></select></label>
+</div><div class="form-actions"><a class="btn ghost" href="{{ url_for('appointments') }}">Cancel</a><button class="btn primary">Create appointment</button></div></form>
+{% endblock %}

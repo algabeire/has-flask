@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}EMR · MediCore{% endblock %}
+{% block breadcrumb %}Electronic Medical Records{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">Clinical records</div><h1>Electronic medical records</h1><p>Access patient history and clinical documentation.</p></div></div>
+<div class="grid-2">
+<section class="panel"><div class="panel-head"><div><h2>Patient records</h2><p>Select a patient to open their EMR.</p></div></div>
+<div class="patient-directory">{% for p in patients %}<a class="directory-row" href="{{ url_for('emr_patient', patient_id=p.id) }}"><div class="avatar">{{ p.name[:2].upper() }}</div><div><strong>{{ p.name }}</strong><small>{{ p.patient_no }} · {{ p.status }}</small></div><span>→</span></a>{% endfor %}</div></section>
+<section class="panel"><div class="panel-head"><div><h2>Recent clinical notes</h2><p>Latest documentation</p></div></div>
+{% for r in recent %}<div class="record-row"><div class="record-date">{{ r.visit_date }}</div><div><strong>{{ r.patient_name }}</strong><small>{{ r.diagnosis or 'Clinical review' }} · {{ r.patient_no }}</small></div></div>{% else %}<div class="empty">No records.</div>{% endfor %}
+</section></div>
+{% endblock %}

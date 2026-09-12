@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.name }} · MediCore{% endblock %}
+{% block breadcrumb %}Patients / Profile{% endblock %}
+{% block content %}
+<div class="profile-head">
+<div class="profile-main"><div class="avatar xl">{{ patient.name[:2].upper() }}</div><div><div class="eyebrow">{{ patient.patient_no }}</div><h1>{{ patient.name }}</h1><p>{{ patient.gender or 'Gender not recorded' }} · DOB {{ patient.dob or 'Not recorded' }} · <span class="badge active">{{ patient.status }}</span></p></div></div>
+<div class="profile-actions"><a class="btn ghost" href="{{ url_for('patient_edit', patient_id=patient.id) }}">Edit profile</a><a class="btn primary" href="{{ url_for('emr_patient', patient_id=patient.id) }}">Open EMR</a></div>
+</div>
+<div class="info-grid">
+<div class="info-card"><span>Phone</span><strong>{{ patient.phone or '—' }}</strong></div><div class="info-card"><span>Email</span><strong>{{ patient.email or '—' }}</strong></div><div class="info-card"><span>Blood group</span><strong>{{ patient.blood_group or '—' }}</strong></div><div class="info-card"><span>Emergency contact</span><strong>{{ patient.emergency_contact or '—' }}</strong></div>
+</div>
+<div class="grid-2">
+<section class="panel"><div class="panel-head"><div><h2>Medical records</h2><p>Clinical history</p></div><a class="text-link" href="{{ url_for('emr_patient', patient_id=patient.id) }}">Manage EMR →</a></div>
+{% for r in records %}<div class="record-row"><div class="record-date">{{ r.visit_date }}</div><div><strong>{{ r.diagnosis or 'Clinical visit' }}</strong><small>{{ r.notes or 'No additional notes.' }}</small></div></div>{% else %}<div class="empty">No medical records.</div>{% endfor %}
+</section>
+<section class="panel"><div class="panel-head"><div><h2>Appointments</h2><p>Patient visits</p></div></div>
+{% for a in appointments[:6] %}<div class="record-row"><div class="record-date">{{ a.appointment_date }}<br>{{ a.appointment_time }}</div><div><strong>{{ a.doctor_name }}</strong><small>{{ a.specialty }} · {{ a.status }}</small></div></div>{% else %}<div class="empty">No appointments.</div>{% endfor %}
+</section>
+</div>
+<section class="panel"><div class="panel-head"><div><h2>Billing history</h2><p>Invoices linked to this patient</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Description</th><th>Date</th><th>Amount</th><th>Paid</th><th>Status</th></tr></thead><tbody>
+{% for i in invoices %}<tr><td>{{ i.invoice_no }}</td><td>{{ i.description }}</td><td>{{ i.invoice_date }}</td><td>£{{ "%.2f"|format(i.amount) }}</td><td>£{{ "%.2f"|format(i.paid) }}</td><td><span class="badge {% if i.status=='Paid' %}active{% elif i.status=='Partial' %}warning{% else %}danger{% endif %}">{{ i.status }}</span></td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

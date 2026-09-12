@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Doctors · MediCore{% endblock %}
+{% block breadcrumb %}Doctors{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div><div class="eyebrow">Clinical team</div><h1>Doctors</h1><p>Manage physicians, specialties and availability.</p></div>
+    <a class="btn primary" href="{{ url_for('doctor_new') }}">＋ Add doctor</a>
+</div>
+<form class="toolbar" method="get">
+    <input class="search" name="q" value="{{ q }}" placeholder="Search by name, specialty or department…">
+    <button class="btn ghost" type="submit">Search</button>
+</form>
+<section class="panel">
+<div class="table-wrap"><table>
+<thead><tr><th>Doctor</th><th>Specialty</th><th>Department</th><th>Room</th><th>Experience</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>
+{% for d in doctors %}
+<tr>
+<td><div class="table-person"><div class="avatar doctor">{{ d.name.replace('Dr. ','')[:2].upper() }}</div><div><strong>{{ d.name }}</strong><small>{{ d.email }}</small></div></div></td>
+<td>{{ d.specialty }}</td><td>{{ d.department }}</td><td>{{ d.room or '—' }}</td><td>{{ d.experience }} years</td>
+<td><span class="badge {% if d.status == 'Available' %}active{% elif d.status == 'On leave' %}danger{% else %}warning{% endif %}">{{ d.status }}</span></td>
+<td class="actions"><a href="{{ url_for('doctor_edit', doctor_id=d.id) }}">Edit</a>
+<form method="post" action="{{ url_for('doctor_delete', doctor_id=d.id) }}"><button class="link-danger" type="submit">Delete</button></form></td>
+</tr>
+{% else %}<tr><td colspan="7"><div class="empty">No doctors found.</div></td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+{% endblock %}

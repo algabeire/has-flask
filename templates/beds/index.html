@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Bed Management · MediCore{% endblock %}
+{% block breadcrumb %}Bed Management{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">Inpatient operations</div><h1>Bed management</h1><p>Monitor ward capacity and patient placement.</p></div></div>
+<div class="stat-grid compact">
+<div class="stat-card"><div class="stat-icon blue">▦</div><div><span>Total beds</span><strong>{{ summary.total }}</strong></div></div>
+<div class="stat-card"><div class="stat-icon green">✓</div><div><span>Available</span><strong>{{ summary.available }}</strong></div></div>
+<div class="stat-card"><div class="stat-icon orange">●</div><div><span>Occupied</span><strong>{{ summary.occupied }}</strong></div></div>
+<div class="stat-card"><div class="stat-icon purple">◷</div><div><span>Reserved</span><strong>{{ summary.reserved }}</strong></div></div>
+</div>
+<section class="panel"><div class="table-wrap"><table>
+<thead><tr><th>Bed</th><th>Ward</th><th>Type</th><th>Patient</th><th>Status</th><th>Manage</th></tr></thead>
+<tbody>{% for b in beds %}
+<tr><td><strong>{{ b.bed_number }}</strong><small class="block">{{ b.room }}</small></td><td>{{ b.ward }}</td><td>{{ b.type }}</td><td>{{ b.patient_name or 'Unassigned' }}</td>
+<td><span class="bed-status {{ b.status|lower }}">{{ b.status }}</span></td>
+<td><form class="inline-form" method="post" action="{{ url_for('bed_update', bed_id=b.id) }}"><select name="status"><option {{ 'selected' if b.status=='Available' }}>Available</option><option {{ 'selected' if b.status=='Occupied' }}>Occupied</option><option {{ 'selected' if b.status=='Reserved' }}>Reserved</option></select>{% if b.status != 'Reserved' %}<select name="patient_id"><option value="">Patient</option>{% for p in patients %}<option value="{{ p.id }}" {{ 'selected' if b.patient_id==p.id }}>{{ p.name }}</option>{% endfor %}</select>{% endif %}<button class="btn tiny">Update</button></form></td></tr>
+{% endfor %}</tbody></table></div></section>
+{% endblock %}

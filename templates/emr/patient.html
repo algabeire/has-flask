@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}EMR · {{ patient.name }} · MediCore{% endblock %}
+{% block breadcrumb %}EMR / {{ patient.name }}{% endblock %}
+{% block content %}
+<div class="profile-head"><div class="profile-main"><div class="avatar xl">{{ patient.name[:2].upper() }}</div><div><div class="eyebrow">{{ patient.patient_no }}</div><h1>{{ patient.name }}</h1><p>{{ patient.gender or '—' }} · DOB {{ patient.dob or '—' }} · Blood {{ patient.blood_group or '—' }}</p></div></div><a class="btn ghost" href="{{ url_for('patient_profile', patient_id=patient.id) }}">Patient profile</a></div>
+<div class="grid-2 emr-layout">
+<form class="form-card" method="post"><div class="panel-head"><div><h2>New clinical entry</h2><p>Add a visit note to the patient's record.</p></div></div>
+<div class="form-grid single">
+<label>Visit date<input required type="date" name="visit_date" value="{{ today }}"></label>
+<label>Diagnosis<input name="diagnosis" placeholder="Primary diagnosis"></label>
+<label>Symptoms<textarea name="symptoms" rows="3" placeholder="Presenting symptoms"></textarea></label>
+<label>Medications<textarea name="medications" rows="3" placeholder="Current or prescribed medications"></textarea></label>
+<label>Allergies<input name="allergies" placeholder="Known allergies"></label>
+<div class="mini-grid"><label>Blood pressure<input name="blood_pressure" placeholder="120/80"></label><label>Temperature<input name="temperature" placeholder="36.7 °C"></label></div>
+<label>Weight<input name="weight" placeholder="70 kg"></label>
+<label>Clinical notes<textarea name="notes" rows="5" placeholder="Assessment, plan and follow-up…"></textarea></label>
+<button class="btn primary">Save clinical entry</button>
+</div></form>
+<section class="panel"><div class="panel-head"><div><h2>Clinical history</h2><p>Chronological medical record</p></div></div>
+{% for r in records %}<article class="emr-record"><div class="emr-date">{{ r.visit_date }}</div><h3>{{ r.diagnosis or 'Clinical visit' }}</h3><div class="vitals"><span>BP <strong>{{ r.blood_pressure or '—' }}</strong></span><span>Temp <strong>{{ r.temperature or '—' }}</strong></span><span>Weight <strong>{{ r.weight or '—' }}</strong></span></div>
+<div class="clinical-grid"><div><small>Symptoms</small><p>{{ r.symptoms or '—' }}</p></div><div><small>Medications</small><p>{{ r.medications or '—' }}</p></div><div><small>Allergies</small><p>{{ r.allergies or '—' }}</p></div><div><small>Notes</small><p>{{ r.notes or '—' }}</p></div></div></article>{% else %}<div class="empty">No medical records yet.</div>{% endfor %}
+</section></div>
+{% endblock %}

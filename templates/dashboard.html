@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · MediCore{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <div class="eyebrow">Hospital overview</div>
+        <h1>Good morning, Administrator</h1>
+        <p>Here is today's operational snapshot.</p>
+    </div>
+    <a class="btn primary" href="{{ url_for('appointment_new') }}">＋ New appointment</a>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">♧</div>
+        <div><span>Total patients</span><strong>{{ stats.patients }}</strong><small class="positive">↑ 8.4% this month</small></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple">♙</div>
+        <div><span>Medical staff</span><strong>{{ stats.doctors }}</strong><small>Across 12 departments</small></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon orange">◷</div>
+        <div><span>Today's appointments</span><strong>{{ stats.appointments }}</strong><small>3 waiting confirmation</small></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">▦</div>
+        <div><span>Bed occupancy</span><strong>{{ stats.occupancy }}%</strong><small>{{ stats.beds }} beds available</small></div>
+    </div>
+</div>
+
+<div class="grid-2 dashboard-main">
+    <section class="panel">
+        <div class="panel-head">
+            <div><h2>Upcoming appointments</h2><p>Next scheduled visits</p></div>
+            <a class="text-link" href="{{ url_for('appointments') }}">View all →</a>
+        </div>
+        <div class="appointment-list">
+        {% for a in appointments %}
+            <div class="appointment-row">
+                <div class="time-box"><strong>{{ a.appointment_time }}</strong><small>{{ a.appointment_date }}</small></div>
+                <div class="person"><div class="avatar">{{ a.patient_name[:2].upper() }}</div><div><strong>{{ a.patient_name }}</strong><small>{{ a.doctor_name }} · {{ a.specialty }}</small></div></div>
+                <span class="badge {{ a.status|lower|replace(' ','-') }}">{{ a.status }}</span>
+            </div>
+        {% else %}
+            <div class="empty">No appointments found.</div>
+        {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head"><div><h2>Financial snapshot</h2><p>Current invoice position</p></div><a class="text-link" href="{{ url_for('billing') }}">Finance →</a></div>
+        <div class="finance-big"><span>Collected</span><strong>£{{ "%.2f"|format(stats.revenue) }}</strong><small>Across recorded invoices</small></div>
+        <div class="finance-row"><span>Outstanding</span><strong>£{{ "%.2f"|format(stats.outstanding) }}</strong></div>
+        <div class="progress"><i style="width: {{ ((stats.revenue / (stats.revenue + stats.outstanding)) * 100) if (stats.revenue + stats.outstanding) else 0 }}%"></i></div>
+        <div class="finance-foot"><span>Payment collection</span><strong>{{ "%.0f"|format((stats.revenue / (stats.revenue + stats.outstanding) * 100) if (stats.revenue + stats.outstanding) else 0) }}%</strong></div>
+    </section>
+</div>
+
+<section class="panel">
+    <div class="panel-head"><div><h2>Recent patients</h2><p>Latest patient registrations</p></div><a class="btn ghost" href="{{ url_for('patient_new') }}">＋ Register patient</a></div>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Patient</th><th>Patient ID</th><th>Gender</th><th>Blood group</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        {% for p in patients %}
+            <tr><td><div class="table-person"><div class="avatar">{{ p.name[:2].upper() }}</div><div><strong>{{ p.name }}</strong><small>{{ p.phone or 'No phone' }}</small></div></div></td><td>{{ p.patient_no }}</td><td>{{ p.gender or '—' }}</td><td><span class="blood">{{ p.blood_group or '—' }}</span></td><td><span class="badge active">{{ p.status }}</span></td><td><a class="icon-link" href="{{ url_for('patient_profile', patient_id=p.id) }}">View →</a></td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+{% endblock %}

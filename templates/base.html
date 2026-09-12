@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}MediCore HMS{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">✚</div>
+            <div>
+                <strong>MediCore</strong>
+                <span>Hospital System</span>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-label">MAIN</div>
+            <a class="{% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>⌂</span> Dashboard</a>
+            <a class="{% if request.endpoint in ['doctors','doctor_new','doctor_edit'] %}active{% endif %}" href="{{ url_for('doctors') }}"><span>♙</span> Doctors</a>
+            <a class="{% if request.endpoint in ['patients','patient_new','patient_profile','patient_edit'] %}active{% endif %}" href="{{ url_for('patients') }}"><span>♧</span> Patients</a>
+            <a class="{% if request.endpoint in ['appointments','appointment_new'] %}active{% endif %}" href="{{ url_for('appointments') }}"><span>◷</span> Appointments</a>
+
+            <div class="nav-label">OPERATIONS</div>
+            <a class="{% if request.endpoint == 'beds' %}active{% endif %}" href="{{ url_for('beds') }}"><span>▦</span> Bed Management</a>
+            <a class="{% if request.endpoint in ['billing','billing_new'] %}active{% endif %}" href="{{ url_for('billing') }}"><span>¤</span> Billing & Finance</a>
+            <a class="{% if request.endpoint in ['emr','emr_patient'] %}active{% endif %}" href="{{ url_for('emr') }}"><span>▤</span> EMR</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="secure-card">
+                <span class="secure-icon">✓</span>
+                <div>
+                    <strong>System healthy</strong>
+                    <small>All core services online</small>
+                </div>
+            </div>
+            <div class="user-mini">
+                <div class="avatar">AD</div>
+                <div><strong>Administrator</strong><small>Hospital Admin</small><a class="logout-link" href="{{ url_for('logout') }}">Sign out</a></div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="nav-backdrop" data-menu-close></div>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="mobile-brand"><span class="brand-mark">✚</span> MediCore</div>
+            <div class="breadcrumb">{% block breadcrumb %}Overview{% endblock %}</div>
+            <div class="top-actions">
+                <span class="date-pill">{{ today }}</span>
+                <div class="notification">●<span></span></div>
+                <div class="avatar small">AD</div>
+            </div>
+        </header>
+
+        <section class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+</div>
+<script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const sidebar = document.querySelector('#sidebar');
+    const menuBackdrop = document.querySelector('.nav-backdrop');
+
+    function setMenuOpen(isOpen) {
+        sidebar.classList.toggle('is-open', isOpen);
+        menuBackdrop.classList.toggle('is-visible', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    }
+
+    menuToggle.addEventListener('click', () => setMenuOpen(!sidebar.classList.contains('is-open')));
+    menuBackdrop.addEventListener('click', () => setMenuOpen(false));
+    sidebar.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+</script>
+</body>
+</html>

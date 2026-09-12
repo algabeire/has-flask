@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Appointments · MediCore{% endblock %}
+{% block breadcrumb %}Appointments{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">Scheduling</div><h1>Appointments</h1><p>Coordinate consultations and follow-ups.</p></div><a class="btn primary" href="{{ url_for('appointment_new') }}">＋ New appointment</a></div>
+<section class="panel"><div class="table-wrap"><table>
+<thead><tr><th>Date & time</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th><th>Update</th></tr></thead>
+<tbody>{% for a in appointments %}
+<tr><td><strong>{{ a.appointment_date }}</strong><small class="block">{{ a.appointment_time }}</small></td>
+<td><div class="table-person"><div class="avatar">{{ a.patient_name[:2].upper() }}</div><div><strong>{{ a.patient_name }}</strong><small>{{ a.patient_no }}</small></div></div></td>
+<td><strong>{{ a.doctor_name }}</strong><small class="block">{{ a.specialty }}</small></td><td>{{ a.reason or '—' }}</td>
+<td><span class="badge {% if a.status=='Confirmed' %}active{% elif a.status=='Cancelled' %}danger{% else %}warning{% endif %}">{{ a.status }}</span></td>
+<td><form class="inline-form" method="post" action="{{ url_for('appointment_status', appointment_id=a.id) }}"><select name="status"><option>Scheduled</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select><button class="btn tiny">Save</button></form></td></tr>
+{% else %}<tr><td colspan="6"><div class="empty">No appointments.</div></td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endblock %}

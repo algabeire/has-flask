@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}New Invoice · MediCore{% endblock %}
+{% block breadcrumb %}Billing / New Invoice{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">Finance</div><h1>New invoice</h1><p>Create a patient charge and record an initial payment.</p></div></div>
+<form class="form-card" method="post"><div class="form-grid">
+<label>Patient<select required name="patient_id"><option value="">Select patient</option>{% for p in patients %}<option value="{{ p.id }}">{{ p.patient_no }} · {{ p.name }}</option>{% endfor %}</select></label>
+<label>Description<input required name="description" placeholder="Consultation, treatment, admission…"></label>
+<label>Amount (£)<input required name="amount" type="number" min="0" step="0.01"></label>
+<label>Initial payment (£)<input name="paid" type="number" min="0" step="0.01" value="0"></label>
+</div><div class="form-actions"><a class="btn ghost" href="{{ url_for('billing') }}">Cancel</a><button class="btn primary">Create invoice</button></div></form>
+{% endblock %}
